@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: charvi-master-admin
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ADMIN_USERNAME
+        value: owner
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: APP_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DB_PATH
+        value: /var/data/charvi.db
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ADMIN_SESSION_HOURS
+        value: "12"
+    disk:
+      name: charvi-data
+      mountPath: /var/data
+      sizeGB: 1
